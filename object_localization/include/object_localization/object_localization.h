@@ -59,9 +59,5 @@ private:
     // Upper and lower HSV limits 
     cv::Scalar lower_limit_ = {100, 150, 30};
     cv::Scalar upper_limit_ = {140, 255, 255};
-
-    // Vandy gold color https://brand.vanderbilt.edu/color/
-    cv::Scalar vandy_gold_ = {72, 146, 180};
-
 };
 #endif // OBJECT_LOCALIZATION

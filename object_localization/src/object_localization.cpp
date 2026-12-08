@@ -78,9 +78,6 @@ std::vector<cv::Point2d> ObjectLocalization::findCentroid(const cv::Mat & image)
         }
         else 
         {
-            // Draw contours onto original image
-            cv::drawContours(image, contours, largest_index, vandy_gold_, 2);
-
             // Find centroid of contour
             cv::Moments M = cv::moments(contours[largest_index]);
 
@@ -90,15 +87,6 @@ std::vector<cv::Point2d> ObjectLocalization::findCentroid(const cv::Mat & image)
                 // Calculate center in pixel coordinates
                 double u = M.m10 / M.m00;
                 double v = M.m01 / M.m00;
-
-                // Draw a crosshair at the puck center
-                cv::drawMarker(
-                    image,
-                    cv::Point(cvRound(u), cvRound(v)),
-                    vandy_gold_,
-                    cv::MARKER_CROSS,
-                    20,
-                    2);
                 
                 centroid = {{u,v}};
 
